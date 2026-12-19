@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c9b99b">
+<meta name="description" content="Cinematic Filipino family story with local Piper Tagalog text-to-speech voice.">
+<title>Love You, Lolo Carlo — Animated Family Story</title>
+<style>
+:root{--ink:#090b12;--cream:#fff7e8;--gold:#f4c54d;--panel:rgba(9,12,18,.78)}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111;color:#fff;font-family:Arial,Helvetica,sans-serif}
+body{display:grid;place-items:center}
+#theater{position:relative;width:100vw;height:100vh;background:#dacdb3;overflow:hidden;isolation:isolate}
+#stage{position:absolute;inset:0;overflow:hidden;background:#dfd1b5}
+#sceneArt{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 50%;animation:cameraFloat 19s ease-in-out infinite alternate;transition:filter .9s ease}
+#sceneArt svg{display:block;width:100%;height:100%}
+@keyframes cameraFloat{0%{transform:scale(1.015) translate(-.15%,.08%)}100%{transform:scale(1.065) translate(.35%,-.2%)}}
+#sceneArt.enter{animation:sceneIn 1.2s cubic-bezier(.2,.7,.2,1) both,cameraFloat 19s ease-in-out 1.2s infinite alternate}
+@keyframes sceneIn{from{opacity:0;filter:blur(8px);transform:scale(1.09)}to{opacity:1;filter:blur(0);transform:scale(1.015)}}
+.filmShade{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(31,25,17,.13),transparent 22%,transparent 72%,rgba(18,15,13,.23)),radial-gradient(ellipse at center,transparent 52%,rgba(25,20,14,.18) 100%)}
+.grain{position:absolute;inset:-40%;z-index:4;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");animation:grain  .24s steps(2) infinite}
+@keyframes grain{0%{transform:translate(0,0)}50%{transform:translate(-1%,1%)}100%{transform:translate(1%,-1%)}}
+.letterbox{position:absolute;left:0;width:100%;height:3.1%;background:#08090c;z-index:6;pointer-events:none}
+.letterbox.top{top:0}.letterbox.bottom{bottom:0}
+#opening{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5vw;background:linear-gradient(135deg,rgba(10,13,21,.68),rgba(10,13,21,.12)),radial-gradient(circle at 50% 45%,rgba(248,205,113,.34),transparent 44%);transition:opacity .8s ease,visibility .8s ease}
+#opening.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.eyebrow{font:700 clamp(10px,1.1vw,16px)/1.4 Arial,sans-serif;letter-spacing:.38em;text-transform:uppercase;color:#ffe7b1;margin-bottom:1.35rem;text-shadow:0 2px 9px #0008}
+#opening h1{font:900 clamp(44px,8.5vw,116px)/.91 Arial,sans-serif;letter-spacing:.015em;margin:0;color:#fff8e9;text-shadow:0 5px 0 rgba(46,33,21,.3),0 15px 38px #0008}
+#opening .sub{font:600 clamp(12px,1.4vw,19px)/1.6 Arial,sans-serif;letter-spacing:.12em;color:#fff0d4;margin-top:1.4rem;text-shadow:0 2px 8px #0008}
+.startBtn{margin-top:2.6rem;border:2px solid #fff0d4;background:#f3c84c;color:#16140f;padding:15px 28px;border-radius:8px;font:800 12px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:0 7px 0 #8d642b,0 12px 30px #0005;transition:.2s}
+.startBtn:hover{transform:translateY(-2px);box-shadow:0 9px 0 #8d642b,0 16px 34px #0006}
+#caption{position:absolute;z-index:8;left:50%;bottom:10.5%;transform:translateX(-50%);width:min(82%,1120px);text-align:center;font:600 clamp(16px,1.7vw,25px)/1.42 Arial,sans-serif;color:#fff;text-shadow:0 2px 4px #000,0 4px 16px #000;background:linear-gradient(90deg,transparent,rgba(5,7,11,.72) 10%,rgba(5,7,11,.72) 90%,transparent);padding:14px 22px;opacity:0;transition:opacity .45s;pointer-events:none}
+#caption.show{opacity:1}
+#sceneLabel{position:absolute;z-index:8;top:7.6%;left:5%;font:800 clamp(10px,.85vw,13px) Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#fff8e8;text-shadow:0 2px 6px #111,0 0 18px #0008}
+#sceneLabel:after{content:"";display:block;width:54px;height:4px;background:#f5c94d;border-radius:4px;margin-top:8px}
+#voiceNote{position:absolute;z-index:8;right:5%;top:7.4%;font:600 11px/1.5 Arial,sans-serif;color:#fff8e8;text-align:right;max-width:280px;text-shadow:0 2px 7px #000}
+#endTitle{position:absolute;z-index:9;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;opacity:0;transition:opacity 1.4s ease;background:radial-gradient(ellipse at center,rgba(255,224,151,.06),rgba(10,12,18,.26))}
+#endTitle.show{opacity:1}
+#endTitle .love{font:700 clamp(17px,2vw,28px) Arial,sans-serif;color:#ffe9ac;letter-spacing:.1em;margin-bottom:1rem;text-shadow:0 3px 12px #000}
+#endTitle strong{font:900 clamp(42px,7vw,92px)/.98 Arial,sans-serif;color:#fff7e9;text-shadow:0 4px 28px #000;letter-spacing:.02em}
+#endTitle .small{font:700 11px Arial,sans-serif;letter-spacing:.3em;color:#ffe4a2;margin-top:1.4rem;text-shadow:0 2px 9px #000}
+#toast{position:absolute;z-index:15;top:13%;left:50%;transform:translateX(-50%);padding:11px 16px;border:1px solid #ffffff66;background:#111722ed;border-radius:6px;font:600 12px/1.45 Arial,sans-serif;color:#fff3d6;opacity:0;transition:opacity .3s;pointer-events:none;text-align:center;max-width:88%}
+#toast.show{opacity:1}
+#help{position:absolute;z-index:8;bottom:7.5%;left:50%;transform:translateX(-50%);font:700 10px Arial,sans-serif;color:#fff;text-shadow:0 2px 6px #000;text-align:center;letter-spacing:.08em;transition:opacity .5s}
+#controls{position:absolute;z-index:12;bottom:1.15%;left:50%;transform:translateX(-50%);width:min(96%,1160px);display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 10px;background:var(--panel);border:1px solid #ffffff42;backdrop-filter:blur(12px);border-radius:8px;opacity:.28;transition:opacity .3s}
+#controls:hover,#controls:focus-within{opacity:1}
+.ctrl{border:1px solid #ffffff3f;background:#ffffff12;color:#fff8ea;border-radius:5px;padding:9px 11px;font:700 10px Arial,sans-serif;letter-spacing:.04em;cursor:pointer;white-space:nowrap}
+.ctrl:hover{background:#ffffff27}.ctrl.primary{background:#f3c84c;color:#17130a;border-color:#ffe8a6;font-weight:900}.ctrl:disabled{opacity:.35;cursor:not-allowed}
+#progressWrap{height:4px;background:#ffffff3d;flex:1;min-width:45px;border-radius:6px;overflow:hidden;cursor:pointer}
+#progress{height:100%;width:0;background:linear-gradient(90deg,#e8a933,#fff0a5);transition:width .35s}
+#counter{font:700 10px Arial,sans-serif;color:#ffe9bf;min-width:44px;text-align:center}
+#ttsStatus{font:700 10px/1.35 Arial,sans-serif;color:#ffe9bf;min-width:115px;max-width:180px;text-align:center}
+#ttsProgressWrap{height:5px;width:92px;background:#ffffff35;border-radius:8px;overflow:hidden;display:none}
+#ttsProgress{height:100%;width:0;background:linear-gradient(90deg,#e8a933,#fff0a5);transition:width .2s}
+#downloadVoiceBtn{border-color:#f5d47a;color:#ffeab1}
+@media(max-width:760px){#ttsStatus{min-width:100px;max-width:145px;font-size:9px}#ttsProgressWrap{width:70px}}
+/* Character animation: arms, legs, blinking and breathing */
+.character{transform-box:fill-box;transform-origin:center bottom;filter:drop-shadow(0 5px 3px #1b171322)}
+.character .arm-a,.character .arm-b,.character .leg-a,.character .leg-b{transform-box:fill-box;transform-origin:top center}
+.character .face{transform-box:fill-box;transform-origin:center;animation:headBob 4.8s ease-in-out infinite}
+@keyframes headBob{0%,100%{transform:rotate(0)}50%{transform:rotate(1.2deg)}}
+.eyePair{transform-box:fill-box;transform-origin:center;animation:blink 5.6s infinite}
+@keyframes blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}
+.character .body{transform-box:fill-box;transform-origin:center;animation:breathe 3.7s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.012)}}
+.character.idle .arm-a,.character.sad .arm-a{animation:idleArmA 3.4s ease-in-out infinite}
+.character.idle .arm-b,.character.sad .arm-b{animation:idleArmB 3.4s ease-in-out infinite}
+.character.idle .leg-a,.character.idle .leg-b{animation:idleLegs 4.2s ease-in-out infinite}
+@keyframes idleArmA{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(4deg)}}
+@keyframes idleArmB{0%,100%{transform:rotate(2deg)}50%{transform:rotate(-4deg)}}
+@keyframes idleLegs{0%,100%{transform:rotate(0)}50%{transform:rotate(1.5deg)}}
+.character.walking .leg-a{animation:legForward .72s ease-in-out infinite}
+.character.walking .leg-b{animation:legBack .72s ease-in-out infinite}
+.character.walking .arm-a{animation:armBack .72s ease-in-out infinite}
+.character.walking .arm-b{animation:armForward .72s ease-in-out infinite}
+@keyframes legForward{0%,100%{transform:rotate(22deg)}50%{transform:rotate(-23deg)}}
+@keyframes legBack{0%,100%{transform:rotate(-23deg)}50%{transform:rotate(22deg)}}
+@keyframes armForward{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(20deg)}}
+@keyframes armBack{0%,100%{transform:rotate(20deg)}50%{transform:rotate(-18deg)}}
+.character.waving .arm-b{animation:wave 1.25s ease-in-out infinite;transform-origin:top center}
+@keyframes wave{0%,100%{transform:rotate(-52deg)}50%{transform:rotate(-82deg)}}
+.character.cutting .arm-b{animation:cutting 1.05s ease-in-out infinite}
+@keyframes cutting{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(12deg)}}
+.character.trembling .arm-a,.character.trembling .arm-b{animation:tremble .16s linear infinite}
+@keyframes tremble{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-2px,1px) rotate(-2deg)}75%{transform:translate(2px,-1px) rotate(2deg)}}
+.character.hugging .arm-a{animation:embraceA 2.3s ease-in-out infinite}
+.character.hugging .arm-b{animation:embraceB 2.3s ease-in-out infinite}
+@keyframes embraceA{0%,100%{transform:rotate(-26deg)}50%{transform:rotate(-8deg)}}
+@keyframes embraceB{0%,100%{transform:rotate(26deg)}50%{transform:rotate(8deg)}}
+.character.sleeping .body{animation:sleepBreath 3s ease-in-out infinite}
+@keyframes sleepBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.025,.985)}}
+.character.sleeping .eyePair{display:none}.character.sleeping .sleepEyes{display:block}
+.sleepEyes{display:none}
+.character.sad .mouthHappy{display:none}.character.sad .mouthSad{display:block}
+.mouthSad{display:none}
+.character.surprised .mouthHappy{display:none}.character.surprised .mouthSurprised{display:block}
+.mouthSurprised{display:none}
+.character .hand{fill:#080a10;stroke:#fff4e4;stroke-width:6}
+.character .limb-outline{fill:none;stroke:#fff7e8;stroke-width:26;stroke-linecap:round;stroke-linejoin:round}
+.character .limb-core{fill:none;stroke:#080a10;stroke-width:15;stroke-linecap:round;stroke-linejoin:round}
+.character .eyeWhite{fill:#fffdf4}.character .pupil{fill:#090b12}
+.floatHeart{transform-box:fill-box;transform-origin:center;animation:heartFloat 3.6s ease-in-out infinite}
+@keyframes heartFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-15px) scale(1.08)}}
+.sparkle{animation:sparkle 2.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes sparkle{from{opacity:.25;transform:scale(.72)}to{opacity:.9;transform:scale(1.15)}}
+.scissor{transform-box:fill-box;transform-origin:top left;animation:snip .6s ease-in-out infinite alternate}
+@keyframes snip{from{transform:rotate(-9deg)}to{transform:rotate(15deg)}}
+.hairBit{animation:hairFall 2.6s ease-in infinite}
+@keyframes hairFall{0%{transform:translateY(-22px) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(100px) rotate(130deg);opacity:0}}
+@media(max-width:760px){#controls{gap:4px;padding:5px;width:98%;flex-wrap:wrap;bottom:.5%}.ctrl{padding:7px 8px;font-size:9px}#caption{width:93%;bottom:14%;font-size:15px;padding:10px 15px}#sceneLabel{top:6%;left:4%}#voiceNote{top:6%;right:4%;max-width:155px;font-size:9px}.letterbox{height:2%}#help{bottom:12%}}
+</style>
+</head>
+<body>
+<div id="theater">
+ <div id="stage">
+  <div id="sceneArt" aria-label="Animated 2D family story"></div>
+  <div class="filmShade"></div><div class="grain"></div>
+  <div class="letterbox top"></div><div class="letterbox bottom"></div>
+  <div id="opening">
+   <div class="eyebrow">Isang alaala ng pamilya</div>
+   <h1>LOVE YOU,<br>LOLO CARLO</h1>
+   <div class="sub">Isang kuwento ng pamilya, alaala, at pagmamahal</div>
+   <button class="startBtn" id="startBtn">▶ &nbsp; Simulan ang kuwento</button>
+  </div>
+  <div id="sceneLabel">Kuwento ni Lolo Carlo</div>
+  <div id="voiceNote">Filipino male narrator · local AI voice · subtitles on</div>
+  <div id="caption"></div>
+  <div id="endTitle"><div class="love">Mahal ka namin</div><strong>LOLO CARLO</strong><div class="small">HABAMBUHAY SA AMING PUSO</div></div>
+  <div id="toast"></div>
+  <div id="help">Full-screen 16:9 animated story · pindutin ang fullscreen para sa pinakamagandang view</div>
+ </div>
+ <div id="controls">
+  <button class="ctrl primary" id="playBtn">▶ Play</button>
+  <button class="ctrl" id="restartBtn" title="Ulitin">↺</button>
+  <button class="ctrl" id="prevBtn" title="Nakaraang eksena">◀</button>
+  <button class="ctrl" id="nextBtn" title="Susunod na eksena">▶|</button>
+  <div id="progressWrap" title="Pumili ng eksena"><div id="progress"></div></div>
+  <span id="counter">01 / 08</span>
+  <button class="ctrl" id="downloadVoiceBtn" title="I-download ang Filipino AI voice model">⬇ Filipino AI voice · 64 MB</button>
+  <span id="ttsStatus" aria-live="polite">Hindi pa nada-download</span>
+  <div id="ttsProgressWrap"><div id="ttsProgress"></div></div>
+  <button class="ctrl" id="replayVoiceBtn" title="Ulitin ang Filipino AI voice-over">♪ Voice</button>
+  <button class="ctrl" id="fullscreenBtn">⛶ Fullscreen</button>
+ </div>
+</div>
+<script>
+const character=(x,y,{scale=1,shirt='#e9bd42',pants='#283b71',motion='idle',face='happy',hair='short',flip=false,accessory=''}={})=>{
+ const sx=(flip?-1:1)*scale;
+ const hairPath=hair==='spiky'
+  ? '<path d="M-60 -430L-76 -463L-49 -453L-39 -489L-17 -458L4 -488L18 -455L49 -474L48 -440L68 -430Z" fill="#080a10" stroke="#fff4e4" stroke-width="8" stroke-linejoin="round"/>'
+  : hair==='long'
+  ? '<path d="M-59 -430Q-78 -486 0 -488Q75 -483 61 -430L73 -342Q52 -352 49 -383L-48 -383Q-49 -352 -72 -342Z" fill="#080a10" stroke="#fff4e4" stroke-width="8" stroke-linejoin="round"/>'
+  : hair==='bun'
+  ? '<path d="M-58 -430Q-67 -486 0 -484Q68 -482 60 -430L55 -382Q0 -403 -55 -382Z" fill="#080a10" stroke="#fff4e4" stroke-width="8"/><circle cx="47" cy="-472" r="22" fill="#080a10" stroke="#fff4e4" stroke-width="7"/>'
+  : '<path d="M-59 -430Q-63 -486 0 -485Q65 -485 60 -430L46 -432Q0 -448 -48 -432Z" fill="#080a10" stroke="#fff4e4" stroke-width="8"/>';
+ const faceMouth=face==='sad'
+  ? '<path class="mouthSad" d="M-13 -361Q0 -376 14 -361" fill="none" stroke="#fffdf4" stroke-width="6" stroke-linecap="round"/>'
+  : '<path class="mouthSad" d="M-13 -361Q0 -376 14 -361" fill="none" stroke="#fffdf4" stroke-width="6" stroke-linecap="round"/>';
+ const baseMouth='<path class="mouthHappy" d="M-13 -363Q0 -349 14 -363" fill="none" stroke="#fffdf4" stroke-width="6" stroke-linecap="round"/><ellipse class="mouthSurprised" cx="0" cy="-360" rx="7" ry="10" fill="#fffdf4"/>';
+ const eyes=face==='sleep' ? '<path d="M-35 -402Q-23 -390 -11 -402M11 -402Q23 -390 35 -402" stroke="#fffdf4" stroke-width="6" fill="none" stroke-linecap="round"/>' : '<g class="eyePair"><ellipse class="eyeWhite" cx="-25" cy="-405" rx="17" ry="21"/><ellipse class="eyeWhite" cx="25" cy="-405" rx="17" ry="21"/><circle class="pupil" cx="-21" cy="-402" r="5.2"/><circle class="pupil" cx="29" cy="-402" r="5.2"/></g>';
+ return `<g class="character ${motion} ${face}" transform="translate(${x} ${y}) scale(${sx} ${scale})">
+  <ellipse cx="0" cy="-3" rx="82" ry="13" fill="#3b3026" opacity=".22"/>
+  <g class="limbGroup leg-a" transform="translate(-27 -157)"><path class="limb-outline" d="M0 0Q-5 47 -6 84L-15 145"/><path class="limb-core" d="M0 0Q-5 47 -6 84L-15 145"/><path d="M-34 143Q-12 132 10 145L15 158Q-8 171 -34 159Z" fill="#111827" stroke="#fff4e4" stroke-width="6"/></g>
+  <g class="limbGroup leg-b" transform="translate(27 -157)"><path class="limb-outline" d="M0 0Q6 42 8 82L17 145"/><path class="limb-core" d="M0 0Q6 42 8 82L17 145"/><path d="M0 145Q22 132 44 145L49 158Q25 171 0 159Z" fill="#111827" stroke="#fff4e4" stroke-width="6"/></g>
+  <g class="limbGroup arm-a" transform="translate(-54 -298)"><path class="limb-outline" d="M0 0Q-34 29 -43 72L-44 111"/><path class="limb-core" d="M0 0Q-34 29 -43 72L-44 111"/><circle class="hand" cx="-44" cy="119" r="13"/></g>
+  <g class="limbGroup arm-b" transform="translate(54 -298)"><path class="limb-outline" d="M0 0Q36 25 44 68L42 108"/><path class="limb-core" d="M0 0Q36 25 44 68L42 108"/><circle class="hand" cx="42" cy="116" r="13"/></g>
+  <g class="body">
+   <path d="M-59 -319Q-74 -300 -72 -268L-65 -160Q0 -143 65 -160L72 -268Q74 -301 59 -319Q0 -344 -59 -319Z" fill="${shirt}" stroke="#fff4e4" stroke-width="10" stroke-linejoin="round"/>
+   <path d="M-24 -322L0 -286L24 -322" fill="#fff7e8" stroke="#314875" stroke-width="8" stroke-linejoin="round"/>
+   <path d="M-53 -307L-82 -281L-99 -250L-77 -236L-54 -269Z" fill="#fff7e8" stroke="#fff4e4" stroke-width="5"/>
+   <path d="M53 -307L82 -281L99 -250L77 -236L54 -269Z" fill="#fff7e8" stroke="#fff4e4" stroke-width="5"/>
+  </g>
+  <g class="face">
+   <circle cx="0" cy="-405" r="68" fill="#080a10" stroke="#fff7e8" stroke-width="10"/>
+   ${hairPath}
+   ${eyes}
+   <path d="M-43 -432Q-27 -441 -12 -433M12 -433Q28 -441 43 -432" stroke="#080a10" stroke-width="5" fill="none" stroke-linecap="round"/>
+   ${baseMouth}${faceMouth}
+   <g class="sleepEyes"><path d="M-39 -403Q-24 -390 -9 -403M9 -403Q24 -390 39 -403" stroke="#fffdf4" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+   ${hair==='spiky'?'<path d="M-48 -455L-27 -448M8 -461L30 -453" stroke="#bfc3c7" stroke-width="5" stroke-linecap="round"/>':''}
+  </g>
+  ${accessory}
+ </g>`;
+};
+const floor=(y=730,color='#b89a72')=>`<path d="M0 ${y}Q400 ${y-25} 800 ${y}T1600 ${y}V900H0Z" fill="${color}"/><path d="M0 ${y}H1600" stroke="#fff0d3" stroke-width="8" opacity=".55"/>`;
+const scenes=[
+ {label:'1991 · Ang pagupitan',caption:'Noong 1991, nagtatrabaho pa bilang barbero si Lolo Carlo.',voice:'Noong taong 1991, nagtatrabaho bilang barbero si Lolo Carlo. Sa kanyang pagupitan, maingat niyang inaasikaso ang bawat kostumer. Bahagi ng kanyang araw ang paggupit ng buhok at pakikisalamuha sa mga taong pumupunta roon.',duration:18000,art:()=>`
+ <defs><linearGradient id="room" x2="0" y2="1"><stop stop-color="#eee0c1"/><stop offset="1" stop-color="#c6a77d"/></linearGradient><radialGradient id="sunlight"><stop stop-color="#fff3c9" stop-opacity=".95"/><stop offset="1" stop-color="#f5c56e" stop-opacity="0"/></radialGradient></defs>
+ <rect width="1600" height="900" fill="url(#room)"/><circle cx="280" cy="140" r="430" fill="url(#sunlight)"/>
+ <rect x="70" y="85" width="390" height="405" rx="8" fill="#9a6c45" stroke="#fff0d5" stroke-width="15"/><rect x="100" y="115" width="330" height="345" fill="#a4c4d2"/><path d="M265 115V460M100 286H430" stroke="#f8e4bf" stroke-width="13"/>
+ <rect x="1010" y="105" width="420" height="410" rx="8" fill="#805538" stroke="#fff0d5" stroke-width="16"/><rect x="1037" y="132" width="366" height="356" fill="#9fc0ce" opacity=".9"/><path d="M1050 145L1390 475" stroke="#fff" stroke-width="12" opacity=".15"/>
+ <rect x="0" y="720" width="1600" height="180" fill="#b58e60"/><path d="M0 720H1600" stroke="#fff0d5" stroke-width="9"/>
+ <rect x="860" y="525" width="320" height="150" rx="24" fill="#33445d" stroke="#fff1d5" stroke-width="10"/><rect x="890" y="545" width="260" height="90" rx="16" fill="#526d86"/><path d="M890 655V738M1150 655V738" stroke="#5a3b29" stroke-width="22"/>
+ <rect x="1260" y="170" width="90" height="430" rx="12" fill="#f3eee2" stroke="#9a6c45" stroke-width="10"/><path d="M1270 205H1340M1270 260H1340M1270 315H1340M1270 370H1340M1270 425H1340M1270 480H1340" stroke="#d65c4c" stroke-width="28"/>
+ ${character(620,805,{scale:1.18,shirt:'#e8bc39',motion:'idle',hair:'spiky'})}
+ ${character(1070,805,{scale:1.05,shirt:'#73a8cb',motion:'idle',hair:'short',face:'surprised'})}
+ <g class="scissor" transform="translate(790 455)"><path d="M0 0L85 -35M0 0L85 35" stroke="#4c5967" stroke-width="9" stroke-linecap="round"/><circle cx="-4" cy="-5" r="15" fill="none" stroke="#4c5967" stroke-width="8"/><circle cx="-4" cy="5" r="15" fill="none" stroke="#4c5967" stroke-width="8"/></g>
+ <text x="150" y="650" font-family="Arial" font-size="42" font-weight="900" fill="#795735" opacity=".72">BARBER SHOP</text>
+ <g class="sparkle" fill="#fff5c8"><path d="M920 160l12 30 30 12-30 12-12 30-12-30-30-12 30-12Z"/><path d="M500 260l8 19 19 8-19 8-8 19-8-19-19-8 19-8Z"/></g>
+ `},
+ {label:'Ang kostumer na si Lando',caption:'Isang araw, may dumating na kostumer. Itatago natin siya sa pangalang Lando.',voice:'Isang araw, may dumating na kostumer sa pagupitan. Itatago natin siya sa pangalang Lando. Naupo siya sa upuan at nagpagupit kay Lolo Carlo. Maingat at buong tiyaga niyang ginupitan ang buhok ni Lando.',duration:19000,art:()=>`
+ <rect width="1600" height="900" fill="#e6d7b8"/><circle cx="1290" cy="175" r="360" fill="#f8d58c" opacity=".42"/><rect x="0" y="705" width="1600" height="195" fill="#b99368"/><path d="M0 705H1600" stroke="#fff1d6" stroke-width="9"/>
+ <rect x="100" y="100" width="430" height="430" rx="10" fill="#916641" stroke="#fff1d7" stroke-width="15"/><rect x="128" y="128" width="374" height="374" fill="#9dbdc9"/><path d="M315 128V502M128 315H502" stroke="#fff1d7" stroke-width="12"/>
+ <rect x="940" y="170" width="460" height="330" rx="8" fill="#7c5740" stroke="#fff1d5" stroke-width="14"/><rect x="965" y="195" width="410" height="280" fill="#b2cbd3"/>
+ <path d="M820 560H1290Q1330 560 1330 600V675H780V600Q780 560 820 560Z" fill="#52667c" stroke="#fff4e2" stroke-width="12"/><path d="M865 665V745M1240 665V745" stroke="#563d2b" stroke-width="25"/>
+ ${character(560,815,{scale:1.15,shirt:'#e8bd42',motion:'cutting',hair:'spiky'})}
+ ${character(1080,815,{scale:1.12,shirt:'#77aaca',motion:'idle',hair:'short',face:'surprised'})}
+ <path d="M1012 450Q1080 390 1152 450L1200 575H970Z" fill="#e8e2d5" stroke="#fff7e9" stroke-width="9"/><path d="M1000 490Q1090 525 1180 490" stroke="#c8bba6" stroke-width="7" fill="none"/>
+ <g class="scissor" transform="translate(760 430)"><path d="M0 0L65 -34M0 0L65 34" stroke="#36495d" stroke-width="9" stroke-linecap="round"/><circle cx="-5" cy="-7" r="15" fill="none" stroke="#36495d" stroke-width="8"/><circle cx="-5" cy="7" r="15" fill="none" stroke="#36495d" stroke-width="8"/></g>
+ <g fill="#171b21"><path class="hairBit" d="M840 365q16 -30 29 0q-13 22 -29 0Z"/><path class="hairBit" d="M880 350q17 -25 28 2q-13 20 -28 -2Z"/><path class="hairBit" d="M920 372q13 -24 26 -2q-8 20 -26 2Z"/></g>
+ <text x="105" y="640" font-family="Arial" font-size="36" font-weight="900" fill="#785638">LANDO</text>
+ `},
+ {label:'Pagsapit ng alas-singko',caption:'Bandang alas-singko ng hapon, umuwi muna si Lolo Carlo at nagpahinga.',voice:'Pagsapit ng bandang alas-singko ng hapon, matapos ang araw sa pagupitan, umuwi muna si Lolo Carlo. Pagdating sa bahay, nagpahinga siya at nakatulog. Isang payak na pagtatapos iyon ng araw, bago dumating ang mga bagong kabanata ng kanyang buhay.',duration:20000,art:()=>`
+ <defs><linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#f4c77b"/><stop offset=".53" stop-color="#d58e67"/><stop offset="1" stop-color="#8d6470"/></linearGradient></defs>
+ <rect width="1600" height="900" fill="url(#dusk)"/><circle cx="1260" cy="240" r="180" fill="#fff0bd" opacity=".68"/><path d="M0 610Q380 520 780 620T1600 590V900H0Z" fill="#78665c"/><path d="M0 710H1600V900H0Z" fill="#c8ad86"/>
+ <path d="M100 420L420 180L740 420V715H100Z" fill="#ead8b8" stroke="#fff1d8" stroke-width="12"/><path d="M65 430L420 150L775 430" fill="none" stroke="#75513d" stroke-width="35" stroke-linejoin="round"/><rect x="170" y="475" width="160" height="240" fill="#7d5943" stroke="#fff0d7" stroke-width="12"/><circle cx="300" cy="595" r="8" fill="#f6d58c"/>
+ <rect x="850" y="550" width="510" height="155" rx="40" fill="#a36f4b" stroke="#fff0dc" stroke-width="12"/><rect x="890" y="515" width="430" height="105" rx="32" fill="#d7b38b" stroke="#fff0dc" stroke-width="10"/><path d="M900 690V780M1300 690V780" stroke="#63412d" stroke-width="28"/>
+ ${character(1110,650,{scale:.88,shirt:'#e8bd42',motion:'sleeping',face:'sleep',hair:'spiky'})}
+ <path d="M1210 345Q1310 295 1400 350" stroke="#fff1d0" stroke-width="8" opacity=".55" fill="none"/>
+ <g fill="#fff4d0" font-family="Arial" font-weight="900"><text x="1020" y="160" font-size="58">5:00 PM</text></g>
+ <g class="sparkle" fill="#fff0c4"><path d="M840 230l10 24 24 10-24 10-10 24-10-24-24-10 24-10Z"/><path d="M1490 390l7 17 17 7-17 7-7 17-7-17-17-7 17-7Z"/></g>
+ `},
+ {label:'2008 · Dumating si Khamille',caption:'Noong 2008, isinilang ang panganay ni Daraleen na si Khamille.',voice:'Makalipas ang ilang taon, nadagdagan ang kanilang pamilya. Nagkaroon si Lolo Carlo ng apo na nagngangalang Daraleen. Noong 2008, isinilang ang panganay ni Daraleen na si Khamille. Isang bagong buhay ang naghatid ng panibagong saya sa pamilya.',duration:19000,art:()=>`
+ <rect width="1600" height="900" fill="#e9d9bc"/><circle cx="1250" cy="190" r="330" fill="#fff0bd" opacity=".65"/><rect x="0" y="720" width="1600" height="180" fill="#c3a27a"/><path d="M0 720H1600" stroke="#fff0d8" stroke-width="9"/>
+ <rect x="130" y="110" width="410" height="380" rx="8" fill="#886041" stroke="#fff0d8" stroke-width="15"/><rect x="158" y="138" width="354" height="324" fill="#a8c5ce"/><path d="M335 138V462M158 300H512" stroke="#fff0d8" stroke-width="12"/>
+ <rect x="850" y="420" width="440" height="230" rx="20" fill="#a67a50" stroke="#fff0d8" stroke-width="12"/><path d="M895 440V645M1245 440V645" stroke="#f6e9d3" stroke-width="10"/><path d="M875 445L1308 445" stroke="#fff0d8" stroke-width="14"/>
+ <rect x="930" y="470" width="280" height="145" rx="65" fill="#fff6e6" stroke="#d7c8af" stroke-width="8"/><circle cx="1067" cy="534" r="42" fill="#f5d5af"/><path d="M1038 545Q1067 520 1095 545" stroke="#fff" stroke-width="12" fill="none"/>
+ ${character(500,815,{scale:1.08,shirt:'#e6ba40',motion:'waving',hair:'spiky'})}
+ ${character(765,815,{scale:1.0,shirt:'#c86a87',motion:'idle',hair:'long',face:'happy'})}
+ <g class="floatHeart" transform="translate(1060 330)"><path d="M0 36C-58 -4 -40 -42 -7 -31Q7 -24 12 -6Q28 -42 55 -23Q83 4 12 57Z" fill="#ef6f65" stroke="#fff7e7" stroke-width="8"/></g>
+ <text x="1050" y="190" font-family="Arial" font-size="80" font-weight="900" fill="#fff8e9" stroke="#9a6a45" stroke-width="3" paint-order="stroke">2008</text>
+ `},
+ {label:'Lumaki ang pamilya',caption:'Sumunod si Kharylle, at pagkatapos ay si Prince Kirvey, ang bunso.',voice:'Sumunod na dumating si Kharylle, ang ikalawang anak ni Daraleen. Pagkaraan, isinilang naman si Prince Kirvey, ang bunso. Sa pagdami ng mga apo, mas marami ring masasayang sandali at alaalang pinagsaluhan si Lolo Carlo at ang kanyang pamilya.',duration:19000,art:()=>`
+ <rect width="1600" height="900" fill="#d9c9aa"/><circle cx="280" cy="165" r="340" fill="#fff0bd" opacity=".55"/><rect x="0" y="725" width="1600" height="175" fill="#b99368"/><path d="M0 725H1600" stroke="#fff0d8" stroke-width="9"/>
+ <rect x="1050" y="120" width="370" height="360" rx="12" fill="#8e6848" stroke="#fff0d9" stroke-width="14"/><rect x="1078" y="148" width="314" height="304" fill="#9dc0d0"/><path d="M1235 148V452M1078 300H1392" stroke="#fff0d9" stroke-width="11"/>
+ ${character(360,815,{scale:1.04,shirt:'#e8bd42',motion:'waving',hair:'spiky'})}
+ ${character(700,815,{scale:.92,shirt:'#c96984',motion:'hugging',hair:'long'})}
+ ${character(930,815,{scale:.65,shirt:'#73a9c8',motion:'walking',hair:'short'})}
+ ${character(1165,815,{scale:.58,shirt:'#9a79c6',motion:'waving',hair:'bun'})}
+ ${character(1385,815,{scale:.53,shirt:'#e5a24a',motion:'walking',hair:'short'})}
+ <g class="floatHeart" fill="#ed766e"><path d="M780 250C730 210 750 175 779 187Q800 194 806 212Q830 175 853 195Q882 225 806 273Z" stroke="#fff5e4" stroke-width="7"/></g>
+ <g fill="#fff3d2" opacity=".9" class="sparkle"><path d="M590 180l12 29 29 12-29 12-12 29-12-29-29-12 29-12Z"/><path d="M1450 540l8 20 20 8-20 8-8 20-8-20-20-8 20-8Z"/></g>
+ `},
+ {label:'2022 · Ang pagsubok',caption:'Pagsapit ng 2022, nagkasakit si Lolo Carlo. Parkinson ang kanyang sakit.',voice:'Pagsapit ng taong 2022, nagkasakit si Lolo Carlo. Parkinson ang sakit na kinaharap niya. Hindi naging madali ang mga sumunod na panahon. Unti-unting naging mahirap ang ilang bagay na dati ay nagagawa niya nang madali, at kailangan niya ang pag-aaruga at pagdamay ng kanyang pamilya.',duration:21000,art:()=>`
+ <rect width="1600" height="900" fill="#d8cbb3"/><circle cx="1250" cy="175" r="360" fill="#f8dfad" opacity=".48"/><rect x="0" y="730" width="1600" height="170" fill="#ad8e6c"/><path d="M0 730H1600" stroke="#fff0d8" stroke-width="9"/>
+ <rect x="100" y="115" width="420" height="370" rx="8" fill="#876244" stroke="#fff0d8" stroke-width="14"/><rect x="128" y="143" width="364" height="314" fill="#a5c0c9"/><path d="M310 143V457M128 300H492" stroke="#fff0d8" stroke-width="12"/>
+ <rect x="640" y="565" width="350" height="120" rx="22" fill="#a66e48" stroke="#fff0d8" stroke-width="12"/><rect x="680" y="530" width="270" height="78" rx="25" fill="#d5b18a" stroke="#fff0d8" stroke-width="9"/><path d="M685 680V780M955 680V780" stroke="#63432f" stroke-width="24"/>
+ ${character(820,650,{scale:.9,shirt:'#e7bd42',motion:'trembling',face:'sad',hair:'spiky'})}
+ ${character(1110,815,{scale:.95,shirt:'#c86b88',motion:'hugging',hair:'long',face:'sad'})}
+ ${character(1325,815,{scale:.74,shirt:'#75a9c7',motion:'idle',hair:'short',face:'sad'})}
+ <path d="M800 220Q900 160 1000 220" stroke="#fff2d4" stroke-width="8" fill="none" opacity=".65"/><g fill="#fff4d7" font-family="Arial" font-weight="900"><text x="1010" y="240" font-size="57">2022</text></g>
+ `},
+ {label:'2023 · Ang pamamaalam',caption:'Makalipas ang isang taon, pumanaw si Lolo Carlo. Labis ang dalamhati ng kanyang pamilya.',voice:'Makalipas ang isang taon, noong 2023, pumanaw si Lolo Carlo. Labis ang sakit at lungkot na naramdaman ng kanyang mga anak at apo. Isang mahalagang bahagi ng kanilang pamilya ang namaalam, at naiwan ang mga alaalang habambuhay nilang dadalhin.',duration:20000,art:()=>`
+ <defs><radialGradient id="memoryLight"><stop stop-color="#fff4ce" stop-opacity=".95"/><stop offset="1" stop-color="#f1c47e" stop-opacity="0"/></radialGradient></defs>
+ <rect width="1600" height="900" fill="#b9b1a2"/><ellipse cx="820" cy="300" rx="650" ry="450" fill="url(#memoryLight)"/><rect x="0" y="735" width="1600" height="165" fill="#8b8174"/><path d="M0 735H1600" stroke="#e9dcc7" stroke-width="9"/>
+ <rect x="600" y="140" width="400" height="460" rx="12" fill="#75553d" stroke="#fff0d8" stroke-width="18"/><rect x="630" y="170" width="340" height="400" fill="#d7c7a9"/><circle cx="800" cy="325" r="93" fill="#090b12" stroke="#fff8e8" stroke-width="12"/><path d="M730 286L712 240L744 253L765 216L790 250L821 215L844 253L884 240L866 288Z" fill="#090b12" stroke="#fff8e8" stroke-width="8"/><path d="M700 535Q800 410 900 535V568H700Z" fill="#e6bc42" stroke="#fff8e8" stroke-width="10"/>
+ ${character(370,815,{scale:.82,shirt:'#c86c83',motion:'sad',face:'sad',hair:'long'})}
+ ${character(550,815,{scale:.72,shirt:'#78a9c8',motion:'hugging',face:'sad',hair:'short'})}
+ ${character(1070,815,{scale:.74,shirt:'#9b7bc4',motion:'sad',face:'sad',hair:'bun'})}
+ ${character(1240,815,{scale:.82,shirt:'#e8bd42',motion:'hugging',face:'sad',hair:'short'})}
+ <g class="floatHeart" transform="translate(800 105)"><path d="M0 36C-58 -4 -40 -42 -7 -31Q7 -24 12 -6Q28 -42 55 -23Q83 4 12 57Z" fill="#e77b75" opacity=".75" stroke="#fff6e9" stroke-width="8"/></g>
+ <text x="130" y="180" font-family="Arial" font-size="66" font-weight="900" fill="#fff3d9" opacity=".9">2023</text>
+ `},
+ {label:'Ang alaala at pagmamahal',caption:'Maaaring kumupas ang alaala, ngunit hindi kailanman mawawala ang pagmamahal.',voice:'May mga alaalang unti-unting kumukupas, at may mga tawanan na hindi na muling maririnig sa tahanan. Ngunit ang pagmamahal ni Lolo Carlo ay mananatili sa puso ng kanyang mga anak at apo. Maraming salamat sa lahat ng alaala. Mahal na mahal ka namin, Lolo Carlo.',duration:22000,art:()=>`
+ <defs><linearGradient id="lastSky" x2="0" y2="1"><stop stop-color="#e8d8b8"/><stop offset=".62" stop-color="#d9a56f"/><stop offset="1" stop-color="#85736b"/></linearGradient><radialGradient id="lastGlow"><stop stop-color="#fff3cf" stop-opacity=".95"/><stop offset="1" stop-color="#fff0c3" stop-opacity="0"/></radialGradient></defs>
+ <rect width="1600" height="900" fill="url(#lastSky)"/><circle cx="800" cy="300" r="600" fill="url(#lastGlow)"/><rect x="0" y="745" width="1600" height="155" fill="#8b7560"/><path d="M0 745H1600" stroke="#f5e5c8" stroke-width="9"/>
+ <rect x="640" y="125" width="320" height="390" rx="12" fill="#85603f" stroke="#fff2d9" stroke-width="16"/><rect x="665" y="150" width="270" height="340" fill="#aec5c8"/><circle cx="800" cy="275" r="75" fill="#080a10" stroke="#fff8eb" stroke-width="10"/><path d="M735 245L721 207L750 215L769 184L795 217L820 184L839 216L876 207L862 247Z" fill="#080a10" stroke="#fff8eb" stroke-width="7"/><path d="M718 455Q800 350 882 455V482H718Z" fill="#e7bd42" stroke="#fff8eb" stroke-width="8"/>
+ ${character(355,815,{scale:.88,shirt:'#c96d89',motion:'hugging',hair:'long'})}
+ ${character(565,815,{scale:.78,shirt:'#77a9c9',motion:'walking',hair:'short'})}
+ ${character(790,815,{scale:.7,shirt:'#9a7bc2',motion:'waving',hair:'bun'})}
+ ${character(1010,815,{scale:.74,shirt:'#e9bd42',motion:'hugging',hair:'short'})}
+ ${character(1230,815,{scale:.7,shirt:'#78a6c7',motion:'walking',hair:'short'})}
+ <g class="floatHeart" transform="translate(800 75)"><path d="M0 36C-58 -4 -40 -42 -7 -31Q7 -24 12 -6Q28 -42 55 -23Q83 4 12 57Z" fill="#e76f67" stroke="#fff5e4" stroke-width="8"/></g>
+ <g class="sparkle" fill="#fff5ce"><path d="M240 250l11 27 27 11-27 11-11 27-11-27-27-11 27-11Z"/><path d="M1370 270l10 23 23 10-23 10-10 23-10-23-23-10 23-10Z"/></g>
+ `}
+];
+
+const $=id=>document.getElementById(id);
+let index=0,playing=false,ended=false,advanceTimer=null,toastTimer=null;
+let piperModule=null,piperSession=null,piperLoading=null,currentAudio=null,currentAudioUrl=null;
+const sceneArt=$('sceneArt'),caption=$('caption'),playBtn=$('playBtn'),progress=$('progress'),counter=$('counter');
+const PIPER_MODULE_URL='https://esm.sh/@jtsage/piper-tts-web@1.2.0?bundle';
+const FILIPINO_VOICE_ID='filipino-medium';
+const FILIPINO_MODEL_URL='https://huggingface.co/IhorShevchuk/piper-voice-tl-filipino/resolve/main/tl_PH-filipino-medium-model.onnx';
+const FILIPINO_CONFIG_URL='https://huggingface.co/IhorShevchuk/piper-voice-tl-filipino/resolve/main/tl_PH-filipino-medium-model.onnx.json';
+function showToast(message){const t=$('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),6500)}
+function setTtsStatus(message,pct=null){$('ttsStatus').textContent=message;if(pct===null){$('ttsProgressWrap').style.display='none'}else{$('ttsProgressWrap').style.display='block';$('ttsProgress').style.width=Math.max(0,Math.min(100,pct))+'%'}}
+function renderScene(i){index=Math.max(0,Math.min(scenes.length-1,i));const s=scenes[index];sceneArt.classList.remove('enter');sceneArt.innerHTML=`<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${s.label}">${s.art()}</svg>`;void sceneArt.offsetWidth;sceneArt.classList.add('enter');$('sceneLabel').textContent=s.label;caption.textContent=s.caption;caption.classList.add('show');counter.textContent=String(index+1).padStart(2,'0')+' / '+String(scenes.length).padStart(2,'0');progress.style.width=((index+1)/scenes.length*100)+'%';$('endTitle').classList.toggle('show',index===scenes.length-1);$('prevBtn').disabled=index===0;$('nextBtn').disabled=index===scenes.length-1;}
+function clearAdvance(){if(advanceTimer){clearTimeout(advanceTimer);advanceTimer=null;}}
+function stopCurrentAudio(){if(currentAudio){currentAudio.pause();currentAudio.onended=null;currentAudio.onerror=null;currentAudio=null;}if(currentAudioUrl){URL.revokeObjectURL(currentAudioUrl);currentAudioUrl=null;}}
+async function fetchBlobWithProgress(url,label){
+ const response=await fetch(url,{mode:'cors',cache:'force-cache'});
+ if(!response.ok)throw new Error(`${label}: HTTP ${response.status}`);
+ const total=Number(response.headers.get('content-length'))|| (label==='Filipino voice model'?63500000:6000);
+ if(!response.body){const blob=await response.blob();setTtsStatus(`${label} downloaded`,100);return blob;}
+ const reader=response.body.getReader(),chunks=[];let loaded=0;
+ while(true){const {done,value}=await reader.read();if(done)break;chunks.push(value);loaded+=value.byteLength;const pct=Math.min(99,loaded/total*100);setTtsStatus(`${label} · ${Math.round(loaded/1048576*10)/10} MB`,pct);}
+ setTtsStatus(`${label} · tamam`,100);
+ return new Blob(chunks,{type:label==='Filipino voice model'?'application/octet-stream':'application/json'});
+}
+async function initFilipinoTTS(){
+ if(piperSession)return piperSession;
+ if(piperLoading)return piperLoading;
+ piperLoading=(async()=>{
+  setTtsStatus('Loading TTS engine…',2);
+  piperModule=await import(PIPER_MODULE_URL);
+  const pathMap={[FILIPINO_VOICE_ID]:FILIPINO_MODEL_URL};
+  const customLoader=async(url)=>{
+   const source=String(url),lower=source.toLowerCase().split('?')[0];
+   if(lower.includes('filipino')||lower.includes('tl_ph')||lower.includes(FILIPINO_VOICE_ID)){
+    if(lower.endsWith('.json')||lower.includes('.onnx.json'))return await fetchBlobWithProgress(FILIPINO_CONFIG_URL,'Voice settings');
+    if(lower.endsWith('.onnx'))return await fetchBlobWithProgress(FILIPINO_MODEL_URL,'Filipino voice model');
+   }
+   const r=await fetch(source);if(!r.ok)throw new Error(`Hindi ma-load ang TTS component (${r.status}).`);return await r.blob();
+  };
+  const fileReader=new piperModule.CachedFileReader({pathMap,customLoader});
+  piperSession=new piperModule.TtsSession({voiceId:FILIPINO_VOICE_ID,fileReader,allowLocalModels:true,fallbackStrategy:'cdn',logger:(message)=>console.log('[Piper TTS]',message)});
+  setTtsStatus('Handa na ang Filipino TTS',100);
+  return piperSession;
+ })().catch(err=>{piperLoading=null;piperSession=null;setTtsStatus('Hindi ma-load ang voice');throw err;});
+ return piperLoading;
+}
+function asAudioBlob(result){
+ if(result instanceof Blob)return result;
+ if(result&&result.audio instanceof Blob)return result.audio;
+ if(result instanceof ArrayBuffer)return new Blob([result],{type:'audio/wav'});
+ if(ArrayBuffer.isView(result))return new Blob([result],{type:'audio/wav'});
+ throw new Error('Hindi mabasa ang audio output ng TTS model.');
+}
+async function downloadFilipinoVoice(){
+ $('downloadVoiceBtn').disabled=true;
+ try{
+  const engine=await initFilipinoTTS();
+  setTtsStatus('Dina-download / nire-ready ang 64 MB model…',4);
+  const sample=await engine.predict('Magandang araw. Mahal ka namin, Lolo Carlo.');
+  // Generating this short sample forces the browser to fetch and cache the model.
+  const blob=asAudioBlob(sample);if(blob.size<1000)throw new Error('Hindi kumpleto ang test audio.');
+  setTtsStatus('Filipino AI voice ready · naka-cache',100);
+  showToast('Handa na ang Filipino male-narrator voice. Gagamitin ito sa buong kuwento.');
+ }catch(err){
+  console.error(err);setTtsStatus('Hindi na-download');
+  showToast('Hindi ma-download ang Filipino voice. Buksan ang page sa Chrome/Edge gamit ang localhost o HTTPS at tiyaking may internet. '+(err.message||''));
+ }finally{$('downloadVoiceBtn').disabled=false;}
+}
+function nextAutomatically(){if(!playing)return;if(index<scenes.length-1){renderScene(index+1);speakCurrent();}else{playing=false;ended=true;playBtn.textContent='↺ Replay';$('endTitle').classList.add('show');showToast('Tapos na ang kuwento ni Lolo Carlo.');}}
+function playTimedScene(){clearAdvance();advanceTimer=setTimeout(()=>{advanceTimer=null;nextAutomatically();},scenes[index].duration);}
+async function speakCurrent(){
+ clearAdvance();stopCurrentAudio();
+ if(!playing)return;
+ try{
+  const engine=await initFilipinoTTS();
+  if(!playing)return;
+  setTtsStatus(`Gumagawa ng boses · eksena ${index+1}`,100);
+  const audioBlob=asAudioBlob(await engine.predict(scenes[index].voice));
+  if(!playing)return;
+  currentAudioUrl=URL.createObjectURL(audioBlob);currentAudio=new Audio(currentAudioUrl);
+  currentAudio.preload='auto';currentAudio.playbackRate=1.03;
+  currentAudio.onended=()=>{if(playing){advanceTimer=setTimeout(()=>{advanceTimer=null;nextAutomatically();},1400);}};
+  currentAudio.onerror=()=>{if(playing){showToast('May problema sa pag-play ng Filipino voice audio.');playTimedScene();}};
+  await currentAudio.play();
+  setTtsStatus('Filipino AI voice · playing',100);
+ }catch(err){
+  console.error(err);setTtsStatus('Voice unavailable');
+  showToast('Hindi nagawa ang Filipino voice-over. Suriin ang internet connection at buksan sa localhost/HTTPS. Subtitles at animation ay patuloy.');
+  playTimedScene();
+ }
+}
+async function start(){
+ $('opening').classList.add('hidden');$('help').style.opacity='0';playing=true;ended=false;playBtn.textContent='Ⅱ Pause';renderScene(0);
+ try{await initFilipinoTTS();if(playing)await speakCurrent();}catch(err){showToast('Hindi ma-load ang AI voice. Puwede pa ring panoorin ang animation na may subtitles.');playTimedScene();}
+}
+function pause(){if(currentAudio)currentAudio.pause();clearAdvance();playing=false;playBtn.textContent='▶ Continue';}
+function resume(){if(currentAudio){currentAudio.play().catch(()=>speakCurrent());playing=true;playBtn.textContent='Ⅱ Pause';}else{playing=true;playBtn.textContent='Ⅱ Pause';speakCurrent();}}
+function stopAndGo(i){stopCurrentAudio();clearAdvance();playing=false;playBtn.textContent='▶ Play';renderScene(i);}
+$('startBtn').addEventListener('click',start);
+playBtn.addEventListener('click',()=>{if(playing)pause();else if(ended){ended=false;start();}else resume();});
+$('restartBtn').addEventListener('click',()=>{stopCurrentAudio();clearAdvance();ended=false;start();});
+$('prevBtn').addEventListener('click',()=>stopAndGo(index-1));
+$('nextBtn').addEventListener('click',()=>stopAndGo(index+1));
+$('downloadVoiceBtn').addEventListener('click',downloadFilipinoVoice);
+$('replayVoiceBtn').addEventListener('click',()=>{if(!piperSession){downloadFilipinoVoice();return;}if(currentAudio){currentAudio.currentTime=0;currentAudio.play().catch(()=>speakCurrent());}else{speakCurrent();}});
+$('fullscreenBtn').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await $('theater').requestFullscreen();else await document.exitFullscreen();}catch(e){showToast('Hindi available ang fullscreen sa browser na ito.')}});
+$('progressWrap').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();const i=Math.min(scenes.length-1,Math.max(0,Math.floor((e.clientX-r.left)/r.width*scenes.length)));stopAndGo(i);});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='SELECT'&&e.target.tagName!=='BUTTON'){e.preventDefault();playBtn.click();}if(e.key==='ArrowRight')$('nextBtn').click();if(e.key==='ArrowLeft')$('prevBtn').click();if(e.key.toLowerCase()==='f')$('fullscreenBtn').click();});
+renderScene(0);
+</script>
+</body>
+</html>
